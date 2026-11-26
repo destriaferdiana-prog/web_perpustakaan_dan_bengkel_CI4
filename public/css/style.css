@@ -1,0 +1,213 @@
+:root {
+    --navy: #14203c;
+    --teal: #0e9aa7;
+    --teal-dark: #0b7f8a;
+    --bg: #eff2f7;
+    --ink: #1a2238;
+    --line: #d9dde6;
+    --danger: #d1485c;
+    --danger-dark: #b83a4d;
+    --light: #e3e6ec;
+    --error: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* Navigasi */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 24px;
+    background: var(--navy);
+}
+.nav strong { color: #fff; }
+.nav a { color: #c9d3e8; text-decoration: none; }
+.nav a:hover { color: #fff; }
+
+/* Isi halaman */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+h1 { margin: 0 0 20px; font-size: 32px; color: var(--navy); }
+.toolbar { margin-bottom: 18px; }
+
+/* Tombol */
+.btn,
+button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--teal);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover, button:hover { background: var(--teal-dark); }
+.btn-light { background: var(--light); color: var(--ink); }
+.btn-light:hover { background: #d3d7df; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-dark); }
+
+/* Tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+th {
+    padding: 10px;
+    background: var(--teal);
+    color: #fff;
+    text-align: left;
+    font-size: 14px;
+}
+td { padding: 14px 10px; border-top: 1px solid var(--line); }
+tr:nth-child(even) td { background: #f6f7fb; }
+
+/* Form */
+.card {
+    max-width: 526px;
+    padding: 22px;
+    background: #fff;
+    border-radius: 12px;
+}
+.form label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.form label:first-child { margin-top: 0; }
+.form input[type="text"] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid #cfd4df;
+    border-radius: 6px;
+    font: inherit;
+}
+.form input[type="text"]:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 0;
+    border-color: var(--teal);
+}
+.error {
+    display: block;
+    margin-top: 4px;
+    color: var(--error);
+    font-size: 13px;
+}
+.form p { margin: 20px 0 0; }
+
+/* Pesan sukses (flashdata) */
+.alert {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 6px;
+}
+.alert-success {
+    background: #e3f6ea;
+    border: 1px solid #a8dcb9;
+    color: #176b3a;
+}
+
+@media (max-width: 640px) {
+    table { font-size: 13px; }
+    td, th { padding: 8px 6px; }
+}
+
+/* ===== Bagian 2: Suku Cadang (upload foto, pencarian, pagination) ===== */
+
+/* Form pencarian di atas tabel */
+form.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.toolbar input[type="text"],
+.toolbar select {
+    padding: 8px 10px;
+    border: 1.5px solid #cfd4df;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+}
+.toolbar input[type="text"] { width: 260px; max-width: 100%; }
+
+/* Dropdown dan input file di dalam form */
+.form select,
+.form input[type="file"] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid #cfd4df;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+}
+.form select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 0;
+    border-color: var(--teal);
+}
+
+/* Foto kecil dan teks pendukung */
+.thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    vertical-align: middle;
+}
+.muted { color: #6b7280; font-size: 13px; }
+
+/* Label stok menipis */
+.badge-warn {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fde8c8;
+    color: #9a5b00;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Nomor halaman (pager bawaan CodeIgniter) */
+.pagination {
+    display: flex;
+    gap: 6px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.pagination a {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+}
+.pagination a:hover { background: var(--light); }
+.pagination .active a {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
